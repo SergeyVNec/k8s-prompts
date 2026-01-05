@@ -27,30 +27,6 @@ spec:
         volumeMounts:
         - name: shared-logs
           mountPath: /var/log/app
-        - name: fluent-bit-config
-          mountPath: /fluent-bit/etc
       volumes:
       - name: shared-logs
         emptyDir: {}
-      - name: fluent-bit-config
-        configMap:
-          name: fluent-bit-config
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: fluent-bit-config
-data:
-  fluent-bit.conf: |
-    [SERVICE]
-        Flush         1
-        Log_Level     info
-
-    [INPUT]
-        Name          tail
-        Path          /var/log/app/*.log
-        Tag           app.logs
-
-    [OUTPUT]
-        Name          stdout
-        Match         *
